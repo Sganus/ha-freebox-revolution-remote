@@ -1,0 +1,724 @@
+type: custom:mod-card
+card_mod:
+  style: |
+    ha-card {
+      background: linear-gradient(180deg, #8b7e6d 0%, #7d7162 calc(100% - 115px), #d4d6d8 calc(100% - 115px), #b8bcc0 100%) !important;
+      border-radius: 22px !important;
+      padding: 16px 14px 120px 14px !important;
+      border: 1px solid #63584b !important;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35) !important;
+      --ha-card-background: rgba(114, 102, 88, 0.75);
+      --ha-card-border-color: rgba(255, 255, 255, 0.14);
+      --ha-card-border-radius: 4px;
+      --primary-text-color: #ffffff;
+      --state-icon-color: #ffffff;
+      --card-mod-icon-color: #ffffff;
+    }
+card:
+  type: vertical-stack
+  cards:
+    # 1. Rangée supérieure : AV et Power en relief
+    - type: grid
+      columns: 3
+      square: false
+      cards:
+        - type: button
+          name: AV
+          show_icon: false
+          tap_action:
+            action: perform-action
+            perform_action: rest_command.freebox_player_key
+            data:
+              key: tv
+        - type: button
+          name: " "
+          show_icon: false
+          tap_action:
+            action: none
+          card_mod:
+            style: |
+              ha-card {
+                background: transparent !important;
+                border: none !important;
+                box-shadow: none !important;
+              }
+        - type: button
+          name: Power
+          show_name: false
+          icon: mdi:power
+          tap_action:
+            action: perform-action
+            perform_action: rest_command.freebox_player_key
+            data:
+              key: power
+          card_mod:
+            style: |
+              :host {
+                --card-mod-icon-color: #ffffff;
+              }
+              ha-card {
+                background: linear-gradient(145deg, rgba(132, 118, 102, 0.95), rgba(96, 85, 73, 0.95)) !important;
+                border-top: 1px solid rgba(255, 255, 255, 0.35) !important;
+                border-left: 1px solid rgba(255, 255, 255, 0.25) !important;
+                border-right: 1px solid rgba(0, 0, 0, 0.35) !important;
+                border-bottom: 2px solid rgba(0, 0, 0, 0.45) !important;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.2) !important;
+                transform: translateY(-1px);
+              }
+
+    # 2. Pavé numérique (0-9) avec touche 5 en relief
+    - type: grid
+      columns: 3
+      square: false
+      cards:
+        - type: button
+          name: "1"
+          show_icon: false
+          tap_action:
+            action: perform-action
+            perform_action: rest_command.freebox_player_key
+            data:
+              key: "1"
+          card_mod:
+            style: |
+              ha-card {
+                min-height: 68px !important;
+                font-size: 1.3em !important;
+              }
+        - type: button
+          name: "2"
+          show_icon: false
+          tap_action:
+            action: perform-action
+            perform_action: rest_command.freebox_player_key
+            data:
+              key: "2"
+          card_mod:
+            style: |
+              ha-card {
+                min-height: 68px !important;
+                font-size: 1.3em !important;
+              }
+        - type: button
+          name: "3"
+          show_icon: false
+          tap_action:
+            action: perform-action
+            perform_action: rest_command.freebox_player_key
+            data:
+              key: "3"
+          card_mod:
+            style: |
+              ha-card {
+                min-height: 68px !important;
+                font-size: 1.3em !important;
+              }
+        - type: button
+          name: "4"
+          show_icon: false
+          tap_action:
+            action: perform-action
+            perform_action: rest_command.freebox_player_key
+            data:
+              key: "4"
+          card_mod:
+            style: |
+              ha-card {
+                min-height: 68px !important;
+                font-size: 1.3em !important;
+              }
+        - type: button
+          name: "5"
+          show_icon: false
+          tap_action:
+            action: perform-action
+            perform_action: rest_command.freebox_player_key
+            data:
+              key: "5"
+          card_mod:
+            style: |
+              ha-card {
+                min-height: 68px !important;
+                font-size: 1.3em !important;
+                background: linear-gradient(145deg, rgba(132, 118, 102, 0.95), rgba(96, 85, 73, 0.95)) !important;
+                border-top: 1px solid rgba(255, 255, 255, 0.35) !important;
+                border-left: 1px solid rgba(255, 255, 255, 0.25) !important;
+                border-right: 1px solid rgba(0, 0, 0, 0.35) !important;
+                border-bottom: 2px solid rgba(0, 0, 0, 0.45) !important;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.2) !important;
+                transform: translateY(-1px);
+              }
+        - type: button
+          name: "6"
+          show_icon: false
+          tap_action:
+            action: perform-action
+            perform_action: rest_command.freebox_player_key
+            data:
+              key: "6"
+          card_mod:
+            style: |
+              ha-card {
+                min-height: 68px !important;
+                font-size: 1.3em !important;
+              }
+        - type: button
+          name: "7"
+          show_icon: false
+          tap_action:
+            action: perform-action
+            perform_action: rest_command.freebox_player_key
+            data:
+              key: "7"
+          card_mod:
+            style: |
+              ha-card {
+                min-height: 68px !important;
+                font-size: 1.3em !important;
+              }
+        - type: button
+          name: "8"
+          show_icon: false
+          tap_action:
+            action: perform-action
+            perform_action: rest_command.freebox_player_key
+            data:
+              key: "8"
+          card_mod:
+            style: |
+              ha-card {
+                min-height: 68px !important;
+                font-size: 1.3em !important;
+              }
+        - type: button
+          name: "9"
+          show_icon: false
+          tap_action:
+            action: perform-action
+            perform_action: rest_command.freebox_player_key
+            data:
+              key: "9"
+          card_mod:
+            style: |
+              ha-card {
+                min-height: 68px !important;
+                font-size: 1.3em !important;
+              }
+        - type: button
+          name: " "
+          show_icon: false
+          tap_action:
+            action: none
+          card_mod:
+            style: |
+              ha-card {
+                background: transparent !important;
+                border: none !important;
+                box-shadow: none !important;
+                min-height: 68px !important;
+              }
+        - type: button
+          name: "0"
+          show_icon: false
+          tap_action:
+            action: perform-action
+            perform_action: rest_command.freebox_player_key
+            data:
+              key: "0"
+          card_mod:
+            style: |
+              ha-card {
+                min-height: 68px !important;
+                font-size: 1.3em !important;
+              }
+        - type: button
+          name: " "
+          show_icon: false
+          tap_action:
+            action: none
+          card_mod:
+            style: |
+              ha-card {
+                background: transparent !important;
+                border: none !important;
+                box-shadow: none !important;
+                min-height: 68px !important;
+              }
+
+    # 3. Croix directionnelle unifiée en relief + touches couleur pleines
+    - type: grid
+      columns: 3
+      square: false
+      cards:
+        - type: button
+          name: Retour
+          show_name: false
+          icon: mdi:arrow-u-left-top
+          tap_action:
+            action: perform-action
+            perform_action: rest_command.freebox_player_key
+            data:
+              key: red
+          card_mod:
+            style: |
+              :host {
+                --card-mod-icon-color: #ffffff;
+              }
+              ha-card {
+                background: #d32f2f !important;
+                border-color: #b71c1c !important;
+              }
+        - type: button
+          name: Haut
+          show_name: false
+          icon: mdi:menu-up
+          tap_action:
+            action: perform-action
+            perform_action: rest_command.freebox_player_key
+            data:
+              key: up
+          card_mod:
+            style: |
+              ha-card {
+                background: linear-gradient(180deg, rgba(138, 124, 108, 0.98), rgba(124, 111, 96, 0.98)) !important;
+                border-top: 1px solid rgba(255, 255, 255, 0.4) !important;
+                border-left: 1px solid rgba(255, 255, 255, 0.3) !important;
+                border-right: 1px solid rgba(0, 0, 0, 0.38) !important;
+                border-bottom: none !important;
+                border-radius: 4px 4px 0 0 !important;
+                box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25) !important;
+                transform: translateY(8px);
+                z-index: 1;
+              }
+        - type: button
+          name: Recherche
+          show_name: false
+          icon: mdi:magnify
+          tap_action:
+            action: perform-action
+            perform_action: rest_command.freebox_player_key
+            data:
+              key: blue
+          card_mod:
+            style: |
+              :host {
+                --card-mod-icon-color: #ffffff;
+              }
+              ha-card {
+                background: #1976d2 !important;
+                border-color: #0d47a1 !important;
+              }
+        - type: button
+          name: Gauche
+          show_name: false
+          icon: mdi:menu-left
+          tap_action:
+            action: perform-action
+            perform_action: rest_command.freebox_player_key
+            data:
+              key: left
+          card_mod:
+            style: |
+              ha-card {
+                background: linear-gradient(180deg, rgba(130, 116, 100, 0.98), rgba(114, 102, 88, 0.98)) !important;
+                border-top: 1px solid rgba(255, 255, 255, 0.35) !important;
+                border-left: 1px solid rgba(255, 255, 255, 0.38) !important;
+                border-right: none !important;
+                border-bottom: 2px solid rgba(0, 0, 0, 0.45) !important;
+                border-radius: 4px 0 0 4px !important;
+                box-shadow: -2px 5px 8px rgba(0, 0, 0, 0.35), inset 0 1px 1px rgba(255, 255, 255, 0.2) !important;
+                transform: translateX(8px);
+                z-index: 1;
+              }
+        - type: custom:button-card
+          name: OK
+          show_icon: false
+          styles:
+            card:
+              - height: 100%
+              - min-height: 76px
+              - background: linear-gradient(180deg, rgba(124, 111, 96, 0.98), rgba(114, 102, 88, 0.98))
+              - border: none
+              - border-radius: 0px
+              - box-shadow: none
+              - z-index: 2
+            name:
+              - color: "#ffffff"
+              - font-size: 20px
+              - font-weight: 600
+              - letter-spacing: 1px
+          tap_action:
+            action: call-service
+            service: rest_command.freebox_player_key
+            service_data:
+              key: ok
+        - type: button
+          name: Droite
+          show_name: false
+          icon: mdi:menu-right
+          tap_action:
+            action: perform-action
+            perform_action: rest_command.freebox_player_key
+            data:
+              key: right
+          card_mod:
+            style: |
+              ha-card {
+                background: linear-gradient(180deg, rgba(130, 116, 100, 0.98), rgba(114, 102, 88, 0.98)) !important;
+                border-top: 1px solid rgba(255, 255, 255, 0.32) !important;
+                border-left: none !important;
+                border-right: 1px solid rgba(0, 0, 0, 0.4) !important;
+                border-bottom: 2px solid rgba(0, 0, 0, 0.45) !important;
+                border-radius: 0 4px 4px 0 !important;
+                box-shadow: 3px 5px 8px rgba(0, 0, 0, 0.4) !important;
+                transform: translateX(-8px);
+                z-index: 1;
+              }
+        - type: button
+          name: Menu (M)
+          show_name: false
+          icon: mdi:menu
+          tap_action:
+            action: perform-action
+            perform_action: rest_command.freebox_player_key
+            data:
+              key: green
+          card_mod:
+            style: |
+              :host {
+                --card-mod-icon-color: #ffffff;
+              }
+              ha-card {
+                background: #388e3c !important;
+                border-color: #1b5e20 !important;
+              }
+        - type: button
+          name: Bas
+          show_name: false
+          icon: mdi:menu-down
+          tap_action:
+            action: perform-action
+            perform_action: rest_command.freebox_player_key
+            data:
+              key: down
+          card_mod:
+            style: |
+              ha-card {
+                background: linear-gradient(180deg, rgba(114, 102, 88, 0.98), rgba(96, 85, 73, 0.98)) !important;
+                border-top: none !important;
+                border-left: 1px solid rgba(255, 255, 255, 0.25) !important;
+                border-right: 1px solid rgba(0, 0, 0, 0.38) !important;
+                border-bottom: 2px solid rgba(0, 0, 0, 0.48) !important;
+                border-radius: 0 0 4px 4px !important;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.45) !important;
+                transform: translateY(-8px);
+                z-index: 1;
+              }
+        - type: button
+          name: Info (i)
+          show_name: false
+          icon: mdi:information-variant
+          tap_action:
+            action: perform-action
+            perform_action: rest_command.freebox_player_key
+            data:
+              key: yellow
+          card_mod:
+            style: |
+              :host {
+                --card-mod-icon-color: #ffffff;
+              }
+              ha-card {
+                background: #eab308 !important;
+                border-color: #ca8a04 !important;
+              }
+
+    # 4. Touche centrale Free (tracé vectoriel intégré)
+    - type: custom:button-card
+      show_name: false
+      show_icon: true
+      show_entity_picture: true
+      entity_picture: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 280 95'><path fill='%23e51923' d='M67.4 13.5c-11.2 0-18.8 6.4-21.6 18.6l-1.9 8.2H32.2l-2.3 9.8h11.7l-7.5 31.8c-1.1 4.6-2.9 6.6-6.2 6.6-1.8 0-3.5-.4-5.1-1.1l-2.4 9.6c2.6.9 5.6 1.4 8.7 1.4 9.5 0 15.6-5.2 18.3-16.5l7.5-31.8h13.5l2.3-9.8H57.2l1.6-6.9c1.5-6.2 4.8-9.3 10.2-9.3 2.5 0 4.8.5 6.8 1.3l2.5-9.7c-3.1-1.4-6.8-2.2-10.9-2.2zm35.8 25.4c-5.4 0-10.1 2.5-13.4 6.9l1.3-5.5H79.4L69.5 82h12.2l5.2-22.1c2-8.4 7.3-12.7 14.3-12.7 2.2 0 4.2.3 5.9.9l2.7-10.4c-1.9-.6-4.1-.8-6.6-.8zm39.1 0c-15.6 0-27.4 11.4-27.4 26.8 0 11.6 8.3 18.2 21.1 18.2 8.7 0 15.9-2.7 21.3-7.7l-5.7-7.1c-4.1 3.5-8.9 5.3-14.4 5.3-6.8 0-11-3.3-11.1-8.9h35.6c.7-2.6 1.1-5.3 1.1-7.8 0-11.7-8.1-18.8-20.5-18.8zm-14.8 18.6c2.1-6.2 7.2-9.8 13.7-9.8 6.1 0 10.1 3.7 10.1 9.4 0 .1 0 .3-.1.4h-23.7zm67.9-18.6c-15.6 0-27.4 11.4-27.4 26.8 0 11.6 8.3 18.2 21.1 18.2 8.7 0 15.9-2.7 21.3-7.7l-5.7-7.1c-4.1 3.5-8.9 5.3-14.4 5.3-6.8 0-11-3.3-11.1-8.9h35.6c.7-2.6 1.1-5.3 1.1-7.8 0-11.7-8.1-18.8-20.5-18.8zm-14.8 18.6c2.1-6.2 7.2-9.8 13.7-9.8 6.1 0 10.1 3.7 10.1 9.4 0 .1 0 .3-.1.4h-23.7z'/></svg>"
+      styles:
+        card:
+          - height: 56px
+          - padding: 6px 12px
+          - background-color: rgba(114, 102, 88, 0.75)
+          - border: 1px solid rgba(255, 255, 255, 0.14)
+          - border-radius: 4px
+        img_cell:
+          - width: 100%
+          - height: 100%
+        entity_picture:
+          - max-height: 40px
+          - width: auto
+          - object-fit: contain
+      tap_action:
+        action: call-service
+        service: rest_command.freebox_player_key
+        service_data:
+          key: home
+
+    # 5. Bascules en relief Vol + / - et Prog + / - (avec Muet et Rec au centre)
+    - type: grid
+      columns: 3
+      square: false
+      cards:
+        - type: custom:mod-card
+          card_mod:
+            style: |
+              ha-card {
+                background: transparent !important;
+                border: none !important;
+                box-shadow: none !important;
+                --vertical-stack-card-gap: 0px;
+              }
+          card:
+            type: vertical-stack
+            cards:
+              - type: custom:button-card
+                name: VOL
+                icon: mdi:plus
+                show_icon: true
+                color: "#ffffff"
+                size: 36px
+                styles:
+                  card:
+                    - min-height: 100px
+                    - padding: 10px 4px 2px 4px
+                    - background: linear-gradient(180deg, rgba(132, 118, 102, 0.95), rgba(114, 102, 88, 0.95))
+                    - border-top: 1px solid rgba(255, 255, 255, 0.35)
+                    - border-left: 1px solid rgba(255, 255, 255, 0.25)
+                    - border-right: 1px solid rgba(0, 0, 0, 0.35)
+                    - border-bottom: none
+                    - border-radius: 4px 4px 0 0
+                    - box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.2)
+                    - touch-action: none
+                    - overflow: visible
+                  grid:
+                    - grid-template-rows: 1fr auto
+                  img_cell:
+                    - width: 36px
+                    - height: 36px
+                    - align-self: center
+                  icon:
+                    - color: "#ffffff"
+                    - width: 36px
+                    - height: 36px
+                  name:
+                    - color: "#ffffff"
+                    - font-size: 13px
+                    - font-weight: 600
+                    - letter-spacing: 1px
+                    - transform: translateY(10px)
+                    - z-index: 2
+                tap_action:
+                  action: call-service
+                  service: rest_command.freebox_player_key
+                  service_data:
+                    key: vol_inc
+                hold_action:
+                  action: call-service
+                  service: rest_command.freebox_player_key
+                  service_data:
+                    key: vol_inc
+                  repeat: 50
+              - type: custom:button-card
+                show_name: false
+                icon: mdi:minus
+                show_icon: true
+                color: "#ffffff"
+                size: 36px
+                styles:
+                  card:
+                    - min-height: 100px
+                    - padding: 2px 4px 10px 4px
+                    - background: linear-gradient(180deg, rgba(114, 102, 88, 0.95), rgba(96, 85, 73, 0.95))
+                    - border-top: none
+                    - border-left: 1px solid rgba(255, 255, 255, 0.25)
+                    - border-right: 1px solid rgba(0, 0, 0, 0.35)
+                    - border-bottom: 2px solid rgba(0, 0, 0, 0.45)
+                    - border-radius: 0 0 4px 4px
+                    - box-shadow: 0 5px 10px rgba(0, 0, 0, 0.45)
+                    - touch-action: none
+                  img_cell:
+                    - width: 36px
+                    - height: 36px
+                    - align-self: center
+                  icon:
+                    - color: "#ffffff"
+                    - width: 36px
+                    - height: 36px
+                tap_action:
+                  action: call-service
+                  service: rest_command.freebox_player_key
+                  service_data:
+                    key: vol_dec
+                hold_action:
+                  action: call-service
+                  service: rest_command.freebox_player_key
+                  service_data:
+                    key: vol_dec
+                  repeat: 50
+        - type: vertical-stack
+          cards:
+            - type: button
+              name: Muet
+              show_name: false
+              icon: mdi:volume-off
+              tap_action:
+                action: perform-action
+                perform_action: rest_command.freebox_player_key
+                data:
+                  key: mute
+              card_mod:
+                style: |
+                  ha-card {
+                    min-height: 96px !important;
+                  }
+            - type: button
+              name: Rec
+              show_name: false
+              icon: mdi:record
+              tap_action:
+                action: perform-action
+                perform_action: rest_command.freebox_player_key
+                data:
+                  key: rec
+              card_mod:
+                style: |
+                  :host {
+                    --card-mod-icon-color: #e53935;
+                  }
+                  ha-card {
+                    min-height: 96px !important;
+                  }
+        - type: custom:mod-card
+          card_mod:
+            style: |
+              ha-card {
+                background: transparent !important;
+                border: none !important;
+                box-shadow: none !important;
+                --vertical-stack-card-gap: 0px;
+              }
+          card:
+            type: vertical-stack
+            cards:
+              - type: custom:button-card
+                name: PROG
+                icon: mdi:plus
+                show_icon: true
+                color: "#ffffff"
+                size: 36px
+                styles:
+                  card:
+                    - min-height: 100px
+                    - padding: 10px 4px 2px 4px
+                    - background: linear-gradient(180deg, rgba(132, 118, 102, 0.95), rgba(114, 102, 88, 0.95))
+                    - border-top: 1px solid rgba(255, 255, 255, 0.35)
+                    - border-left: 1px solid rgba(255, 255, 255, 0.25)
+                    - border-right: 1px solid rgba(0, 0, 0, 0.35)
+                    - border-bottom: none
+                    - border-radius: 4px 4px 0 0
+                    - box-shadow: 0 -2px 6px rgba(0, 0, 0, 0.2), inset 0 1px 1px rgba(255, 255, 255, 0.2)
+                    - touch-action: none
+                    - overflow: visible
+                  grid:
+                    - grid-template-rows: 1fr auto
+                  img_cell:
+                    - width: 36px
+                    - height: 36px
+                    - align-self: center
+                  icon:
+                    - color: "#ffffff"
+                    - width: 36px
+                    - height: 36px
+                  name:
+                    - color: "#ffffff"
+                    - font-size: 13px
+                    - font-weight: 600
+                    - letter-spacing: 1px
+                    - transform: translateY(10px)
+                    - z-index: 2
+                tap_action:
+                  action: call-service
+                  service: rest_command.freebox_player_key
+                  service_data:
+                    key: prgm_inc
+                hold_action:
+                  action: call-service
+                  service: rest_command.freebox_player_key
+                  service_data:
+                    key: prgm_inc
+                  repeat: 250
+              - type: custom:button-card
+                show_name: false
+                icon: mdi:minus
+                show_icon: true
+                color: "#ffffff"
+                size: 36px
+                styles:
+                  card:
+                    - min-height: 100px
+                    - padding: 2px 4px 10px 4px
+                    - background: linear-gradient(180deg, rgba(114, 102, 88, 0.95), rgba(96, 85, 73, 0.95))
+                    - border-top: none
+                    - border-left: 1px solid rgba(255, 255, 255, 0.25)
+                    - border-right: 1px solid rgba(0, 0, 0, 0.35)
+                    - border-bottom: 2px solid rgba(0, 0, 0, 0.45)
+                    - border-radius: 0 0 4px 4px
+                    - box-shadow: 0 5px 10px rgba(0, 0, 0, 0.45)
+                    - touch-action: none
+                  img_cell:
+                    - width: 36px
+                    - height: 36px
+                    - align-self: center
+                  icon:
+                    - color: "#ffffff"
+                    - width: 36px
+                    - height: 36px
+                tap_action:
+                  action: call-service
+                  service: rest_command.freebox_player_key
+                  service_data:
+                    key: prgm_dec
+                hold_action:
+                  action: call-service
+                  service: rest_command.freebox_player_key
+                  service_data:
+                    key: prgm_dec
+                  repeat: 250
+
+    # 6. Barre inférieure : Recul, Lecture/Pause, Avance rapide
+    - type: grid
+      columns: 3
+      square: false
+      cards:
+        - type: button
+          name: Recul
+          show_name: false
+          icon: mdi:rewind
+          tap_action:
+            action: perform-action
+            perform_action: rest_command.freebox_player_key
+            data:
+              key: bwd
+        - type: button
+          name: Lecture / Pause
+          show_name: false
+          icon: mdi:play-pause
+          tap_action:
+            action: perform-action
+            perform_action: rest_command.freebox_player_key
+            data:
+              key: play
+        - type: button
+          name: Avance
+          show_name: false
+          icon: mdi:fast-forward
+          tap_action:
+            action: perform-action
+            perform_action: rest_command.freebox_player_key
+            data:
+              key: fwd
