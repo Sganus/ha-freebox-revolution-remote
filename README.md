@@ -37,7 +37,7 @@ Installez ces deux cartes depuis **HACS > Frontend** :
 **Depuis la version 2026.11 de Home Assistant, card-mod (thomasloven) et button-card (RomRider) peuvent être installés directement depuis le Marketplace de Home Assistant**
 
 <p align="center">
-<img width="1695" height="157" alt="image" src="https://github.com/user-attachments/assets/baf2df73-cd13-4358-801d-9c51f5704131" />
+<img width="300" height="159" alt="image" src="https://github.com/user-attachments/assets/65263f6e-35dd-41c0-80b5-369f693cd1c1" />
 </p>
 
 ---
