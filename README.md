@@ -7,6 +7,7 @@ Une carte Lovelace reproduisant fidèlement l'ergonomie et l'apparence de la té
 <p align="center">
 <img width="375" height="839" alt="telecommande_freebox" src="https://github.com/user-attachments/assets/545ae61c-5aa4-4c83-8dad-b9b37d249561" />
 </p>
+
 ## Fonctionnalités
 
 - **100 % autonome :** aucun fichier image externe à copier dans `/config/www/`.
