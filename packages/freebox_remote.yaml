@@ -1,0 +1,14 @@
+input_text:
+  freebox_player_host:
+    name: Freebox Player (IP ou hd1.freebox.fr)
+    initial: hd1.freebox.fr
+    icon: mdi:television-box
+  freebox_remote_code:
+    name: Code télécommande Freebox
+    mode: password
+    icon: mdi:numeric
+
+rest_command:
+  freebox_player_key:
+    url: "http://{{ states('input_text.freebox_player_host') }}/pub/remote_control?code={{ states('input_text.freebox_remote_code') }}&key={{ key }}{% if long is defined and long %}&long=true{% endif %}"
+    method: get
