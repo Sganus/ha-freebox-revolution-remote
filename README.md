@@ -34,7 +34,11 @@ Installez ces deux cartes depuis **HACS > Frontend** :
 1. [`card-mod`](https://github.com/thomasloven/lovelace-card-mod)
 2. [`button-card`](https://github.com/custom-cards/button-card)
 
-**Depuis la version 2026.11 de Home Assistant card-mod (thomasloven) et button-card (RomRider) peuvent être installés directement depuis le Marketplace de Home Assistant**
+**Depuis la version 2026.11 de Home Assistant, card-mod (thomasloven) et button-card (RomRider) peuvent être installés directement depuis le Marketplace de Home Assistant**
+
+<p align="center">
+<img width="1695" height="157" alt="image" src="https://github.com/user-attachments/assets/baf2df73-cd13-4358-801d-9c51f5704131" />
+</p>
 
 ---
 
