@@ -1,0 +1,21 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Configuration du Freebox Player",
+        "description": "Saisissez l'adresse IP locale (ou hd1.freebox.fr) et le code télécommande affiché dans Réglages > Système > Informations Freebox Player et Server.",
+        "data": {
+          "host": "Adresse IP ou hôte du Player",
+          "code": "Code télécommande réseau (8 chiffres)"
+        }
+      }
+    },
+    "error": {
+      "invalid_host": "Adresse IP ou nom d'hôte invalide.",
+      "invalid_code": "Le code télécommande doit contenir uniquement des chiffres."
+    },
+    "abort": {
+      "already_configured": "Ce Freebox Player est déjà configuré."
+    }
+  }
+}
