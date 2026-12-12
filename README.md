@@ -10,7 +10,8 @@
 Une intégration complète avec carte Lovelace native reproduisant fidèlement l'ergonomie et l'apparence de la télécommande physique du **Freebox Player Révolution** (coque taupe, talon aluminium, croix directionnelle unifiée, touches **5**, **Power**, **VOL** et **PROG** en relief, et logo **free** vectoriel).
 
 <p align="center">
-  <img src="preview.png" alt="Aperçu de la télécommande" width="320">
+  <img width="320" height="958" alt="image" src="https://github.com/user-attachments/assets/e8652597-6e89-48b4-9eb7-f885b9ff655a" />
+
 </p>
 
 ## Sommaire
