@@ -1,0 +1,18 @@
+send_key:
+  name: Envoyer une touche
+  description: Envoie une commande de télécommande au Freebox Player Révolution.
+  fields:
+    key:
+      name: Touche
+      description: Code de la touche (ok, power, vol_inc, prgm_inc, etc.).
+      required: true
+      example: "ok"
+      selector:
+        text:
+    long:
+      name: Appui long
+      description: Simule un appui maintenu.
+      required: false
+      default: false
+      selector:
+        boolean:
