@@ -36,7 +36,7 @@ Une intégration complète avec carte Lovelace native reproduisant fidèlement l
 
 1. Ouvrez **HACS** dans Home Assistant, puis allez dans **Intégrations**.
 2. Cliquez sur le menu **⋮** en haut à droite > **Dépôts personnalisés**.
-3. Collez l'URL de ce dépôt GitHub (`https://github.com/TON_PSEUDO/TON_REPO`), sélectionnez la catégorie **Intégration**, puis cliquez sur **Ajouter**.
+3. Collez l'URL de ce dépôt GitHub (`https://github.com/Sganus/ha-freebox-revolution-remote/`), sélectionnez la catégorie **Intégration**, puis cliquez sur **Ajouter**.
 4. Recherchez **Télécommande Freebox Player Révolution** dans HACS et cliquez sur **Télécharger**.
 5. **Redémarrez Home Assistant** pour charger l'intégration et la ressource de la carte.
 
