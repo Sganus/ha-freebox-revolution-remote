@@ -1,8 +1,10 @@
 {
   "domain": "freebox_revolution_remote",
   "name": "Télécommande Freebox Player Révolution",
+  "category": "remote",
   "codeowners": ["@Sganus"],
   "config_flow": true,
+  "dependencies": ["http"],
   "documentation": "https://github.com/Sganus/ha-freebox-revolution-remote",
   "integration_type": "device",
   "iot_class": "local_push",
