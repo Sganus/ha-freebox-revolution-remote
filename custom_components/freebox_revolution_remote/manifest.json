@@ -6,5 +6,6 @@
   "documentation": "https://github.com/Sganus/ha-freebox-revolution-remote",
   "integration_type": "device",
   "iot_class": "local_push",
+  "issue_tracker": "https://github.com/Sganus/ha-freebox-revolution-remote/issues",
   "version": "1.1.2"
 }
