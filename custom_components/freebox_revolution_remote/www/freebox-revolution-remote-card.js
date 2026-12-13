@@ -1,6 +1,19 @@
 class FreeboxRevolutionRemoteCard extends HTMLElement {
+  static getConfigElement() {
+    return document.createElement("freebox-revolution-remote-card-editor");
+  }
+
+  static getStubConfig() {
+    return {
+      haptic: true,
+    };
+  }
+
   setConfig(config) {
-    this.config = config || {};
+    this.config = {
+      haptic: true,
+      ...config,
+    };
     if (!this.shadowRoot) {
       this.attachShadow({ mode: "open" });
       this._render();
@@ -11,11 +24,24 @@ class FreeboxRevolutionRemoteCard extends HTMLElement {
     this._hass = hass;
   }
 
+  _triggerHaptic() {
+    if (this.config.haptic === false) return;
+    this.dispatchEvent(
+      new CustomEvent("haptic", {
+        detail: "light",
+        bubbles: true,
+        composed: true,
+      })
+    );
+  }
+
   _sendKey(key, long = false) {
     if (!this._hass) return;
+    this._triggerHaptic();
     const data = { key };
     if (long) data.long = true;
     if (this.config.host) data.host = this.config.host;
+    if (this.config.code) data.code = String(this.config.code);
     this._hass.callService("freebox_revolution_remote", "send_key", data);
   }
 
@@ -322,7 +348,159 @@ class FreeboxRevolutionRemoteCard extends HTMLElement {
   }
 }
 
+class FreeboxRevolutionRemoteCardEditor extends HTMLElement {
+  constructor() {
+    super();
+    this.attachShadow({ mode: "open" });
+    this._config = {};
+    this._defaultsLoaded = false;
+  }
+
+  setConfig(config) {
+    this._config = {
+      haptic: true,
+      ...config,
+    };
+    this._render();
+  }
+
+  set hass(hass) {
+    this._hass = hass;
+    if (!this._defaultsLoaded && hass) {
+      this._defaultsLoaded = true;
+      this._loadDefaults();
+    }
+  }
+
+  async _loadDefaults() {
+    if (this._config.host && this._config.code) return;
+    try {
+      const res = await this._hass.callWS({
+        type: "freebox_revolution_remote/get_defaults",
+      });
+      let updated = false;
+      const nextConfig = { ...this._config };
+      if (!nextConfig.host && res.host) {
+        nextConfig.host = res.host;
+        updated = true;
+      }
+      if (!nextConfig.code && res.code) {
+        nextConfig.code = res.code;
+        updated = true;
+      }
+      if (updated) {
+        this._config = nextConfig;
+        this._emitConfigChanged(this._config);
+        this._render();
+      }
+    } catch (_err) {
+      // Silencieux si le backend n'a pas encore été redémarré
+    }
+  }
+
+  _emitConfigChanged(newConfig) {
+    this.dispatchEvent(
+      new CustomEvent("config-changed", {
+        detail: { config: newConfig },
+        bubbles: true,
+        composed: true,
+      })
+    );
+  }
+
+  _render() {
+    if (!this.shadowRoot) return;
+
+    this.shadowRoot.innerHTML = `
+      <style>
+        .editor {
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+          padding: 8px 0;
+        }
+        .row {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+        }
+        .row-label {
+          display: flex;
+          flex-direction: column;
+        }
+        .title {
+          font-weight: 500;
+          color: var(--primary-text-color);
+        }
+        .subtitle {
+          font-size: 12px;
+          color: var(--secondary-text-color);
+        }
+        ha-textfield {
+          width: 100%;
+        }
+      </style>
+      <div class="editor">
+        <div class="row">
+          <div class="row-label">
+            <span class="title">Retour haptique (vibration)</span>
+            <span class="subtitle">Fait vibrer le téléphone à chaque appui sur une touche</span>
+          </div>
+          <ha-switch id="haptic-toggle"></ha-switch>
+        </div>
+
+        <ha-textfield
+          id="host-input"
+          label="Adresse IP ou hôte du Player"
+          helper="Pré-rempli depuis l'intégration (modifier pour un 2e Player)"
+          helper-persistent
+        ></ha-textfield>
+
+        <ha-textfield
+          id="code-input"
+          label="Code télécommande réseau"
+          helper="Code à 8 chiffres du Freebox Player"
+          helper-persistent
+        ></ha-textfield>
+      </div>
+    `;
+
+    const hapticToggle = this.shadowRoot.getElementById("haptic-toggle");
+    const hostInput = this.shadowRoot.getElementById("host-input");
+    const codeInput = this.shadowRoot.getElementById("code-input");
+
+    hapticToggle.checked = this._config.haptic !== false;
+    hostInput.value = this._config.host || "";
+    codeInput.value = this._config.code || "";
+
+    hapticToggle.addEventListener("change", (e) => {
+      this._config = { ...this._config, haptic: e.target.checked };
+      this._emitConfigChanged(this._config);
+    });
+
+    hostInput.addEventListener("input", (e) => {
+      const val = e.target.value.trim();
+      const next = { ...this._config };
+      if (val) next.host = val;
+      else delete next.host;
+      this._config = next;
+      this._emitConfigChanged(this._config);
+    });
+
+    codeInput.addEventListener("input", (e) => {
+      const val = e.target.value.trim();
+      const next = { ...this._config };
+      if (val) next.code = val;
+      else delete next.code;
+      this._config = next;
+      this._emitConfigChanged(this._config);
+    });
+  }
+}
+
 customElements.define("freebox-revolution-remote-card", FreeboxRevolutionRemoteCard);
+customElements.define("freebox-revolution-remote-card-editor", FreeboxRevolutionRemoteCardEditor);
 
 window.customCards = window.customCards || [];
 window.customCards.push({
