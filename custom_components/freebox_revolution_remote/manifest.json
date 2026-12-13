@@ -1,7 +1,7 @@
 {
   "domain": "freebox_revolution_remote",
   "name": "Télécommande Freebox Player Révolution",
-  "categories": ["remote"],
+  "categories": ["media_player"],
   "codeowners": ["@Sganus"],
   "config_flow": true,
   "dependencies": ["http"],
