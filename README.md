@@ -10,15 +10,14 @@
 Une intégration complète avec carte Lovelace native reproduisant fidèlement l'ergonomie et l'apparence de la télécommande physique du **Freebox Player Révolution** (coque taupe, talon aluminium, croix directionnelle unifiée, touches **5**, **Power**, **VOL** et **PROG** en relief, et logo **free** vectoriel).
 
 <p align="center">
-  <img width="320" height="958" alt="image" src="https://github.com/user-attachments/assets/e8652597-6e89-48b4-9eb7-f885b9ff655a" />
-
+  <img width="320" height="958" alt="Aperçu de la télécommande" src="https://github.com/user-attachments/assets/e8652597-6e89-48b4-9eb7-f885b9ff655a" />
 </p>
 
 ## Sommaire
 - [Fonctionnalités](#fonctionnalités)
 - [1. Installation via HACS](#1-installation-via-hacs)
 - [2. Configuration de l'intégration](#2-configuration-de-lintégration)
-- [3. Ajout de la carte sur le tableau de bord](#3-ajout-de-la-carte-sur-le-tableau-de-bord)
+- [3. Ajout et personnalisation de la carte](#3-ajout-et-personnalisation-de-la-carte)
 - [Utilisation avancée (multi-Players & automatisations)](#utilisation-avancée-multi-players--automatisations)
 - [Liste des touches disponibles](#liste-des-touches-disponibles)
 - [Dépannage](#dépannage)
@@ -29,6 +28,7 @@ Une intégration complète avec carte Lovelace native reproduisant fidèlement l
 
 - **Zéro dépendance externe :** aucune carte supplémentaire (`card-mod`, `button-card`) à installer et aucun fichier à placer dans `/config/www/`.
 - **Configuration 100 % graphique :** renseignez uniquement l'adresse IP du Player (`hd1.freebox.fr` ou IP locale) et votre code télécommande lors de l'ajout de l'intégration.
+- **Éditeur visuel intégré :** activez ou désactivez le **retour haptique** (vibration) d'un clic et personnalisez l'IP ou le code télécommande directement depuis l'interface de la carte.
 - **Enregistrement automatique :** la carte Lovelace est enregistrée automatiquement dans vos ressources Home Assistant dès le démarrage.
 - **Répétition continue en appui long :** maintien sur **VOL + / -** ou **PROG + / -** avec blocage du défilement tactile sur smartphone.
 
@@ -55,14 +55,22 @@ Une intégration complète avec carte Lovelace native reproduisant fidèlement l
 
 ---
 
-## 3. Ajout de la carte sur le tableau de bord
+## 3. Ajout et personnalisation de la carte
 
 1. Ouvrez votre tableau de bord et cliquez sur **Modifier le tableau de bord** (crayon en haut à droite).
-2. Cliquez sur **+ Ajouter une carte**.
-3. Sélectionnez directement **Télécommande Freebox Player Révolution** dans la liste des cartes (ou collez le code YAML ci-dessous en mode manuel) :
+2. Cliquez sur **+ Ajouter une carte** et sélectionnez **Télécommande Freebox Player Révolution**.
+3. Dans l'**éditeur visuel** de la carte (pré-rempli avec les paramètres de votre intégration), vous pouvez régler :
+   - **Retour haptique (vibration)** : active ou désactive la vibration sur smartphone à chaque appui (`true` par défaut).
+   - **Adresse IP ou hôte du Player** : pré-rempli automatiquement depuis l'intégration (modifiable pour piloter un 2ᵉ Player).
+   - **Code télécommande réseau** : pré-rempli automatiquement depuis l'intégration (modifiable pour un 2ᵉ Player).
+
+Exemple de configuration YAML équivalente :
 
 ```yaml
 type: custom:freebox-revolution-remote-card
+haptic: true
+host: 192.168.1.42
+code: "12345678"
 ```
 
 ---
@@ -70,18 +78,21 @@ type: custom:freebox-revolution-remote-card
 ## Utilisation avancée (multi-Players & automatisations)
 
 ### Piloter plusieurs Freebox Players
-Si vous possédez plusieurs Players (par exemple Salon et Chambre), ajoutez l'intégration une seconde fois avec l'IP du deuxième Player, puis précisez le paramètre `host` dans la configuration de chaque carte :
+Vous pouvez ajouter une seconde carte sur votre tableau de bord (par exemple pour une chambre) en modifiant simplement l'adresse `host` et le `code` dans l'éditeur visuel de cette deuxième carte, sans avoir besoin de reconfigurer une nouvelle instance de l'intégration :
 
 ```yaml
 type: custom:freebox-revolution-remote-card
+haptic: true
 host: 192.168.1.43
+code: "87654321"
 ```
 
 ### Appeler une touche depuis une automatisation ou un script
 L'intégration expose l'action `freebox_revolution_remote.send_key` avec les paramètres suivants :
 - `key` *(obligatoire)* : code de la touche (voir tableau ci-dessous).
 - `long` *(optionnel, défaut `false`)* : passer à `true` pour simuler un appui maintenu.
-- `host` *(optionnel)* : IP ou nom d'hôte du Player cible si vous en avez configuré plusieurs.
+- `host` *(optionnel)* : IP ou nom d'hôte du Player cible si vous en avez plusieurs.
+- `code` *(optionnel)* : code télécommande réseau du Player cible si différent de l'intégration.
 
 ```yaml
 action: freebox_revolution_remote.send_key
@@ -141,7 +152,7 @@ data:
 | Symptôme | Cause probable | Solution |
 | :--- | :--- | :--- |
 | **La carte n'apparaît pas dans la liste « Ajouter une carte »** | Home Assistant n'a pas été redémarré après le téléchargement HACS ou le cache navigateur est ancien. | Redémarrez Home Assistant, puis videz le cache de votre navigateur (`Ctrl + Shift + R` ou via les paramètres de l'app Companion). |
-| **La télécommande s'affiche mais aucun bouton ne réagit** | Le code télécommande ou l'adresse du Player saisi est incorrect. | Supprimez l'entrée dans **Paramètres > Appareils et services > Télécommande Freebox Player Révolution** et ajoutez-la à nouveau avec le bon code à 8 chiffres. |
+| **La télécommande s'affiche mais aucun bouton ne réagit** | Le code télécommande ou l'adresse du Player saisi est incorrect. | Vérifiez l'adresse IP et le code à 8 chiffres dans l'éditeur de la carte ou dans **Paramètres > Appareils et services > Télécommande Freebox Player Révolution**. |
 | **`hd1.freebox.fr` ne répond pas** | Résolution DNS locale bloquée ou plusieurs Players sur le réseau (`hd2.freebox.fr`). | Utilisez directement l'**adresse IP locale fixe** du Freebox Player (ex. `192.168.1.42`). |
 | **Le Player en veille ne répond plus** | L'économie d'énergie coupe la carte réseau du Player en veille profonde. | Sur la TV, allez dans **Réglages > Système > Gestion de l'énergie** et activez la **veille rapide** (ou désactivez l'extinction automatique). |
 
