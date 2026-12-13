@@ -20,6 +20,7 @@ Une intégration complète avec carte Lovelace native reproduisant fidèlement l
 - [2. Configuration de l'intégration](#2-configuration-de-lintégration)
 - [3. Ajout de la carte sur le tableau de bord](#3-ajout-de-la-carte-sur-le-tableau-de-bord)
 - [Utilisation avancée (multi-Players & automatisations)](#utilisation-avancée-multi-players--automatisations)
+- [Liste des touches disponibles](#liste-des-touches-disponibles)
 - [Dépannage](#dépannage)
 
 ---
@@ -37,7 +38,7 @@ Une intégration complète avec carte Lovelace native reproduisant fidèlement l
 
 1. Ouvrez **HACS** dans Home Assistant, puis allez dans **Intégrations**.
 2. Cliquez sur le menu **⋮** en haut à droite > **Dépôts personnalisés**.
-3. Collez l'URL de ce dépôt GitHub (`https://github.com/Sganus/ha-freebox-revolution-remote/`), sélectionnez la catégorie **Intégration**, puis cliquez sur **Ajouter**.
+3. Collez l'URL de ce dépôt GitHub (`https://github.com/Sganus/ha-freebox-revolution-remote`), sélectionnez la catégorie **Intégration**, puis cliquez sur **Ajouter**.
 4. Recherchez **Télécommande Freebox Player Révolution** dans HACS et cliquez sur **Télécharger**.
 5. **Redémarrez Home Assistant** pour charger l'intégration et la ressource de la carte.
 
@@ -77,13 +78,61 @@ host: 192.168.1.43
 ```
 
 ### Appeler une touche depuis une automatisation ou un script
-L'intégration expose le service `freebox_revolution_remote.send_key` :
+L'intégration expose l'action `freebox_revolution_remote.send_key` avec les paramètres suivants :
+- `key` *(obligatoire)* : code de la touche (voir tableau ci-dessous).
+- `long` *(optionnel, défaut `false`)* : passer à `true` pour simuler un appui maintenu.
+- `host` *(optionnel)* : IP ou nom d'hôte du Player cible si vous en avez configuré plusieurs.
 
 ```yaml
 action: freebox_revolution_remote.send_key
 data:
   key: power
+  long: false
 ```
+
+---
+
+## Liste des touches disponibles
+
+### Alimentation et navigation
+| Code `key` | Touche physique | Description |
+| :--- | :--- | :--- |
+| `power` | Power | Allumer / mettre en veille le Freebox Player |
+| `home` | Free | Retour à l'écran d'accueil Freebox |
+| `tv` | AV | Basculer la source TV / AV |
+| `up` | ▲ | Flèche haut |
+| `down` | ▼ | Flèche bas |
+| `left` | ◀ | Flèche gauche |
+| `right` | ▶ | Flèche droite |
+| `ok` | OK | Valider |
+
+### Touches de couleur
+| Code `key` | Touche physique | Description |
+| :--- | :--- | :--- |
+| `red` | Rouge (Retour) | Retour / Annuler |
+| `green` | Verte (Menu) | Menu contextuel (`M`) |
+| `yellow` | Jaune (Info) | Informations sur le programme (`i`) |
+| `blue` | Bleue (Recherche) | Recherche |
+
+### Pavé numérique
+| Code `key` | Touche physique |
+| :--- | :--- |
+| `0` à `9` | Chiffres `0`, `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9` |
+
+### Volume, chaînes et lecture multimédia
+| Code `key` | Touche physique | Description |
+| :--- | :--- | :--- |
+| `vol_inc` | VOL + | Augmenter le volume |
+| `vol_dec` | VOL - | Diminuer le volume |
+| `mute` | Muet | Couper / rétablir le son |
+| `prgm_inc` | PROG + | Chaîne suivante |
+| `prgm_dec` | PROG - | Chaîne précédente |
+| `play` | Lecture / Pause | Lire ou mettre en pause |
+| `rec` | Rec | Lancer un enregistrement |
+| `bwd` | ◀◀ | Retour rapide |
+| `fwd` | ▶▶ | Avance rapide |
+| `prev` | ⏮ | Piste / chapitre précédent |
+| `next` | ⏭ | Piste / chapitre suivant |
 
 ---
 
@@ -91,7 +140,7 @@ data:
 
 | Symptôme | Cause probable | Solution |
 | :--- | :--- | :--- |
-| **La carte n'apparaît pas dans la liste « Ajouter une carte »** | Home Assistant n'a pas été redémarré après le téléchargement HACS ou le cache navigateur est ancien. | Redémarrez Home Assistant, puis videz le cache de votre navigateur (`Ctrl + F5` ou via les paramètres de l'app Companion). |
+| **La carte n'apparaît pas dans la liste « Ajouter une carte »** | Home Assistant n'a pas été redémarré après le téléchargement HACS ou le cache navigateur est ancien. | Redémarrez Home Assistant, puis videz le cache de votre navigateur (`Ctrl + Shift + R` ou via les paramètres de l'app Companion). |
 | **La télécommande s'affiche mais aucun bouton ne réagit** | Le code télécommande ou l'adresse du Player saisi est incorrect. | Supprimez l'entrée dans **Paramètres > Appareils et services > Télécommande Freebox Player Révolution** et ajoutez-la à nouveau avec le bon code à 8 chiffres. |
 | **`hd1.freebox.fr` ne répond pas** | Résolution DNS locale bloquée ou plusieurs Players sur le réseau (`hd2.freebox.fr`). | Utilisez directement l'**adresse IP locale fixe** du Freebox Player (ex. `192.168.1.42`). |
 | **Le Player en veille ne répond plus** | L'économie d'énergie coupe la carte réseau du Player en veille profonde. | Sur la TV, allez dans **Réglages > Système > Gestion de l'énergie** et activez la **veille rapide** (ou désactivez l'extinction automatique). |
