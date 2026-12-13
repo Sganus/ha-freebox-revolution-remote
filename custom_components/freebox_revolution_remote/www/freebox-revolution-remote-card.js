@@ -46,28 +46,61 @@ class FreeboxRevolutionRemoteCard extends HTMLElement {
   }
 
   _bindButton(el, key, repeatMs = 0) {
-    let timer = null;
+    let holdTimer = null;
+    let repeatTimer = null;
     let interval = null;
+    let startX = 0;
+    let startY = 0;
+    let moved = false;
+    let triggered = false;
 
     const clear = () => {
-      clearTimeout(timer);
+      clearTimeout(holdTimer);
+      clearTimeout(repeatTimer);
       clearInterval(interval);
-      timer = null;
+      holdTimer = null;
+      repeatTimer = null;
       interval = null;
     };
 
     el.addEventListener("pointerdown", (e) => {
-      e.preventDefault();
-      this._sendKey(key, false);
+      startX = e.clientX;
+      startY = e.clientY;
+      moved = false;
+      triggered = false;
+
       if (repeatMs > 0) {
-        timer = setTimeout(() => {
-          interval = setInterval(() => this._sendKey(key, false), repeatMs);
-        }, 350);
+        holdTimer = setTimeout(() => {
+          if (moved) return;
+          triggered = true;
+          this._sendKey(key, false);
+          repeatTimer = setTimeout(() => {
+            interval = setInterval(() => this._sendKey(key, false), repeatMs);
+          }, 300);
+        }, 120);
       }
     });
 
-    ["pointerup", "pointerleave", "pointercancel"].forEach((evt) =>
-      el.addEventListener(evt, clear)
+    el.addEventListener("pointermove", (e) => {
+      if (moved) return;
+      if (Math.abs(e.clientX - startX) > 10 || Math.abs(e.clientY - startY) > 10) {
+        moved = true;
+        clear();
+      }
+    });
+
+    el.addEventListener("pointerup", () => {
+      clear();
+      if (!moved && !triggered) {
+        this._sendKey(key, false);
+      }
+    });
+
+    ["pointerleave", "pointercancel"].forEach((evt) =>
+      el.addEventListener(evt, () => {
+        moved = true;
+        clear();
+      })
     );
   }
 
@@ -85,6 +118,7 @@ class FreeboxRevolutionRemoteCard extends HTMLElement {
           flex-direction: column;
           gap: 10px;
           font-family: var(--primary-font-family, Roboto, sans-serif);
+          touch-action: pan-y;
         }
         .grid-3 {
           display: grid;
@@ -104,7 +138,7 @@ class FreeboxRevolutionRemoteCard extends HTMLElement {
           align-items: center;
           justify-content: center;
           padding: 0;
-          touch-action: manipulation;
+          touch-action: pan-y;
           transition: filter 0.1s ease, transform 0.08s ease;
         }
         button:active { filter: brightness(0.88); }
@@ -196,7 +230,7 @@ class FreeboxRevolutionRemoteCard extends HTMLElement {
           border-right: 1px solid rgba(0, 0, 0, 0.35);
           border-bottom: none;
           border-radius: 4px 4px 0 0;
-          touch-action: none;
+          touch-action: pan-y;
           overflow: visible;
         }
         .rocker-label {
@@ -215,7 +249,7 @@ class FreeboxRevolutionRemoteCard extends HTMLElement {
           border-bottom: 2px solid rgba(0, 0, 0, 0.45);
           border-radius: 0 0 4px 4px;
           box-shadow: 0 5px 10px rgba(0, 0, 0, 0.45);
-          touch-action: none;
+          touch-action: pan-y;
         }
         .mid-btn { min-height: 96px; }
         svg.ico { width: 28px; height: 28px; fill: currentColor; }
