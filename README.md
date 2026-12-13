@@ -4,7 +4,7 @@
   <img src="https://img.shields.io/badge/Home%20Assistant-Integration%20%26%20Card-41BDF5?logo=home-assistant&logoColor=white" alt="Home Assistant">
   <img src="https://img.shields.io/badge/HACS-Custom%20Repository-orange?logo=home-assistant-community-store&logoColor=white" alt="HACS">
   <img src="https://img.shields.io/badge/Freebox-Player%20R%C3%A9volution-E51923" alt="Freebox Player Révolution">
-  <img src="https://img.shields.io/github/license/TON_PSEUDO/TON_REPO" alt="Licence">
+  <img src="https://img.shields.io/github/license/Sganus/ha-freebox-revolution-remote" alt="Licence">
 </p>
 
 Une intégration complète avec carte Lovelace native reproduisant fidèlement l'ergonomie et l'apparence de la télécommande physique du **Freebox Player Révolution** (coque taupe, talon aluminium, croix directionnelle unifiée, touches **5**, **Power**, **VOL** et **PROG** en relief, et logo **free** vectoriel).
