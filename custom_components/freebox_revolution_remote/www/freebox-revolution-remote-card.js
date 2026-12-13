@@ -370,6 +370,10 @@ class FreeboxRevolutionRemoteCardEditor extends HTMLElement {
       this._defaultsLoaded = true;
       this._loadDefaults();
     }
+    const form = this.shadowRoot?.getElementById("player-form");
+    if (form) {
+      form.hass = hass;
+    }
   }
 
   async _loadDefaults() {
@@ -411,91 +415,94 @@ class FreeboxRevolutionRemoteCardEditor extends HTMLElement {
   _render() {
     if (!this.shadowRoot) return;
 
-    this.shadowRoot.innerHTML = `
-      <style>
-        .editor {
-          display: flex;
-          flex-direction: column;
-          gap: 16px;
-          padding: 8px 0;
-        }
-        .row {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          gap: 12px;
-        }
-        .row-label {
-          display: flex;
-          flex-direction: column;
-        }
-        .title {
-          font-weight: 500;
-          color: var(--primary-text-color);
-        }
-        .subtitle {
-          font-size: 12px;
-          color: var(--secondary-text-color);
-        }
-        ha-textfield {
-          width: 100%;
-        }
-      </style>
-      <div class="editor">
-        <div class="row">
-          <div class="row-label">
-            <span class="title">Retour haptique (vibration)</span>
-            <span class="subtitle">Fait vibrer le téléphone à chaque appui sur une touche</span>
+    if (!this.shadowRoot.firstChild) {
+      this.shadowRoot.innerHTML = `
+        <style>
+          .editor {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            padding: 8px 0;
+          }
+          .row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+          }
+          .row-label {
+            display: flex;
+            flex-direction: column;
+          }
+          .title {
+            font-weight: 500;
+            color: var(--primary-text-color);
+          }
+          .subtitle {
+            font-size: 12px;
+            color: var(--secondary-text-color);
+          }
+        </style>
+        <div class="editor">
+          <div class="row">
+            <div class="row-label">
+              <span class="title">Retour haptique (vibration)</span>
+              <span class="subtitle">Fait vibrer le téléphone à chaque appui sur une touche</span>
+            </div>
+            <ha-switch id="haptic-toggle"></ha-switch>
           </div>
-          <ha-switch id="haptic-toggle"></ha-switch>
+
+          <ha-form id="player-form"></ha-form>
         </div>
+      `;
 
-        <ha-textfield
-          id="host-input"
-          label="Adresse IP ou hôte du Player"
-          helper="Pré-rempli depuis l'intégration (modifier pour un 2e Player)"
-          helper-persistent
-        ></ha-textfield>
+      const hapticToggle = this.shadowRoot.getElementById("haptic-toggle");
+      hapticToggle.addEventListener("change", (e) => {
+        this._config = { ...this._config, haptic: e.target.checked };
+        this._emitConfigChanged(this._config);
+      });
 
-        <ha-textfield
-          id="code-input"
-          label="Code télécommande réseau"
-          helper="Code à 8 chiffres du Freebox Player"
-          helper-persistent
-        ></ha-textfield>
-      </div>
-    `;
+      const form = this.shadowRoot.getElementById("player-form");
+      form.schema = [
+        { name: "host", selector: { text: {} } },
+        { name: "code", selector: { text: {} } },
+      ];
+      form.computeLabel = (schema) => {
+        if (schema.name === "host") return "Adresse IP ou hôte du Player";
+        if (schema.name === "code") return "Code télécommande réseau";
+        return schema.name;
+      };
+      form.computeHelper = (schema) => {
+        if (schema.name === "host")
+          return "Pré-rempli depuis l'intégration (modifier pour un 2e Player)";
+        if (schema.name === "code")
+          return "Code à 8 chiffres du Freebox Player";
+        return "";
+      };
+      form.addEventListener("value-changed", (e) => {
+        const val = e.detail.value || {};
+        const next = { ...this._config };
+        if (val.host && val.host.trim()) next.host = val.host.trim();
+        else delete next.host;
+        if (val.code && String(val.code).trim())
+          next.code = String(val.code).trim();
+        else delete next.code;
+        this._config = next;
+        this._emitConfigChanged(this._config);
+      });
+    }
 
     const hapticToggle = this.shadowRoot.getElementById("haptic-toggle");
-    const hostInput = this.shadowRoot.getElementById("host-input");
-    const codeInput = this.shadowRoot.getElementById("code-input");
-
     hapticToggle.checked = this._config.haptic !== false;
-    hostInput.value = this._config.host || "";
-    codeInput.value = this._config.code || "";
 
-    hapticToggle.addEventListener("change", (e) => {
-      this._config = { ...this._config, haptic: e.target.checked };
-      this._emitConfigChanged(this._config);
-    });
-
-    hostInput.addEventListener("input", (e) => {
-      const val = e.target.value.trim();
-      const next = { ...this._config };
-      if (val) next.host = val;
-      else delete next.host;
-      this._config = next;
-      this._emitConfigChanged(this._config);
-    });
-
-    codeInput.addEventListener("input", (e) => {
-      const val = e.target.value.trim();
-      const next = { ...this._config };
-      if (val) next.code = val;
-      else delete next.code;
-      this._config = next;
-      this._emitConfigChanged(this._config);
-    });
+    const form = this.shadowRoot.getElementById("player-form");
+    if (form) {
+      form.hass = this._hass;
+      form.data = {
+        host: this._config.host || "",
+        code: this._config.code || "",
+      };
+    }
   }
 }
 
