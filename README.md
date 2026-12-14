@@ -2,7 +2,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/Home%20Assistant-Integration%20%26%20Card-41BDF5?logo=home-assistant&logoColor=white" alt="Home Assistant">
-  <img src="https://img.shields.io/badge/HACS-Custom%20Repository-orange?logo=home-assistant-community-store&logoColor=white" alt="HACS">
+  <img src="https://img.shields.io/badge/HACS-Default-41BDF5?logo=home-assistant-community-store&logoColor=white" alt="HACS">
   <img src="https://img.shields.io/badge/Freebox-Player%20R%C3%A9volution-E51923" alt="Freebox Player Révolution">
   <img src="https://img.shields.io/github/license/Sganus/ha-freebox-revolution-remote" alt="Licence">
 </p>
@@ -36,11 +36,13 @@ Une intégration complète avec carte Lovelace native reproduisant fidèlement l
 
 ## 1. Installation via HACS
 
-1. Ouvrez **HACS** dans Home Assistant, puis allez dans **Intégrations**.
-2. Cliquez sur le menu **⋮** en haut à droite > **Dépôts personnalisés**.
-3. Collez l'URL de ce dépôt GitHub (`https://github.com/Sganus/ha-freebox-revolution-remote`), sélectionnez la catégorie **Intégration**, puis cliquez sur **Ajouter**.
-4. Recherchez **Télécommande Freebox Player Révolution** dans HACS et cliquez sur **Télécharger**.
-5. **Redémarrez Home Assistant** pour charger l'intégration et la ressource de la carte.
+[![Ouvrir votre instance Home Assistant et afficher le dépôt dans HACS.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Sganus&repository=ha-freebox-revolution-remote&category=integration)
+
+1. Cliquez sur le badge **Open HACS repository on My Home Assistant** ci-dessus, **ou** ouvrez **HACS** dans votre instance Home Assistant et recherchez **Télécommande Freebox Player Révolution**.
+2. Cliquez sur **Télécharger** en bas à droite.
+3. **Redémarrez Home Assistant** pour charger l'intégration et la ressource de la carte.
+
+> *Note : Si l'intégration n'apparaît pas encore dans la recherche native de HACS (en attendant la validation du catalogue officiel), vous pouvez l'ajouter manuellement via **HACS > ⋮ > Dépôts personnalisés** avec l'URL `https://github.com/Sganus/ha-freebox-revolution-remote` et la catégorie **Intégration**.*
 
 ---
 
