@@ -1,6 +1,8 @@
 # Télécommande Freebox Player Révolution pour Home Assistant
 
 <p align="center">
+<a href="https://github.com/Sganus/ha-freebox-revolution-remote/releases"><img src="https://img.shields.io/github/v/release/Sganus/ha-freebox-revolution-remote?color=41BDF5&label=Release" alt="Release"></a>
+
   <img src="https://img.shields.io/badge/Home%20Assistant-Integration%20%26%20Card-41BDF5?logo=home-assistant&logoColor=white" alt="Home Assistant">
   <img src="https://img.shields.io/badge/HACS-Default-41BDF5?logo=home-assistant-community-store&logoColor=white" alt="HACS">
   <img src="https://img.shields.io/badge/Freebox-Player%20R%C3%A9volution-E51923" alt="Freebox Player Révolution">
