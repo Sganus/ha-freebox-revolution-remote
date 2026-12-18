@@ -1,0 +1,21 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Freebox Player Configuration",
+        "description": "Enter the local IP address (or hd1.freebox.fr) and the network remote code displayed on your TV under Réglages > Système > Informations Freebox Player et Server.",
+        "data": {
+          "host": "Player IP address or hostname",
+          "code": "Network remote code (8 digits)"
+        }
+      }
+    },
+    "error": {
+      "invalid_host": "Invalid IP address or hostname.",
+      "invalid_code": "The remote code must contain digits only."
+    },
+    "abort": {
+      "already_configured": "This Freebox Player is already configured."
+    }
+  }
+}
